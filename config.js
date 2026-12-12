@@ -4,10 +4,10 @@
  */
 window.AIO_CONFIG = {
   // Google OAuth "웹 애플리케이션" 클라이언트 ID (Render 의 GOOGLE_CLIENT_ID 와 같은 값)
-  GOOGLE_CLIENT_ID: "",
+  GOOGLE_CLIENT_ID: "799164920022-6n45med5d70bmfm7o4cn83ip03gupfge.apps.googleusercontent.com",
 
   // Render 릴레이 서버 주소 (예: https://ai-office-relay.onrender.com)
-  RELAY_BASE_URL: "",
+  RELAY_BASE_URL: "https://ai-office-relay-h4g1.onrender.com",
 
   // 로컬에서 레이아웃만 확인할 때 true (샘플 데이터, 서버 통신 없음). 배포 시 false 유지.
   DEV_MODE: false
