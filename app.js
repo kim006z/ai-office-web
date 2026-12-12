@@ -458,7 +458,8 @@
       if (inMeeting && turnIndex >= 2) {
         log.appendChild(badgeRow(item, turnIndex, maxTurns));
       } else {
-        log.appendChild(meBubble(stripHeader(item.message), item.created_at));
+        var tag = inMeeting ? "🤝 회의 " + turnIndex + "/" + maxTurns : "";
+        log.appendChild(meBubble(stripHeader(item.message), item.created_at, tag));
       }
       if (item.reply) {
         log.appendChild(theirsBubble(item.source, item.reply, item.replied_at));
@@ -484,9 +485,10 @@
     scrollRoomToEnd();
   }
 
-  function meBubble(text, iso) {
+  function meBubble(text, iso, tag) {
     var wrap = el("div", "msg me");
     var col = el("div", "msg-col");
+    if (tag) col.appendChild(el("div", "msg-tag", tag));
     col.appendChild(el("div", "bubble", text));
     if (iso) col.appendChild(el("div", "msg-time", timeLabel(iso)));
     wrap.appendChild(col);
